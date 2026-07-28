@@ -1,0 +1,196 @@
+# ==============================
+# 1. SIMPLE BANKING SYSTEM
+# ==============================
+
+# Global balance variable
+balance = 0
+
+
+# Function to deposit money
+def deposit(amount):
+    global balance
+    balance += amount
+    print("Deposited:", amount)
+
+
+# Function to withdraw money
+def withdraw(amount):
+    global balance
+
+    if amount <= balance:
+        balance -= amount
+        print("Withdrawn:", amount)
+    else:
+        print("Insufficient balance")
+
+
+# Function to check balance
+def check_balance():
+    print("Current Balance:", balance)
+
+
+# Function to print receipt
+def receipt():
+    print("----- RECEIPT -----")
+    print("Available Balance:", balance)
+    print("-------------------")
+
+
+# Testing the banking system
+deposit(5000)
+withdraw(2000)
+check_balance()
+receipt()
+
+
+
+# ==============================
+# 2. SIMPLE ATM SAVINGS SYSTEM
+# ==============================
+
+savings = 0
+
+
+# Function to deposit into savings
+def deposit(amount):
+    global savings
+    savings += amount
+    print("Savings Deposit:", amount)
+
+
+# Function to withdraw from savings
+def withdraw(amount):
+    global savings
+
+    if amount <= savings:
+        savings -= amount
+        print("Savings Withdrawal:", amount)
+    else:
+        print("Not enough savings")
+
+
+# Function to show savings summary
+def savings_summary():
+    print("----- SAVINGS SUMMARY -----")
+    print("Total Savings:", savings)
+    print("---------------------------")
+
+
+# Testing ATM savings system
+deposit(10000)
+withdraw(3000)
+savings_summary()
+
+
+
+# ==============================
+# 3. SIMPLE LOAN SYSTEM
+# ==============================
+
+loan_balance = 0
+
+
+# Function to give out loan
+def give_out_loan(amount):
+    global loan_balance
+    loan_balance += amount
+    print("Loan Given:", amount)
+
+
+# Function to repay loan
+def repay_loan(amount):
+    global loan_balance
+
+    if amount <= loan_balance:
+        loan_balance -= amount
+        print("Loan Repaid:", amount)
+    else:
+        print("Repayment exceeds loan amount")
+
+
+# Function to print loan receipt
+def loan_receipt():
+    print("----- LOAN RECEIPT -----")
+    print("Outstanding Loan:", loan_balance)
+    print("------------------------")
+
+
+# Testing loan system
+give_out_loan(50000)
+repay_loan(10000)
+loan_receipt()
+
+
+
+# ==============================
+# 4. SALARY SYSTEM
+# ==============================
+
+
+# Function for basic salary
+def basic_salary():
+    return 80000
+
+
+# Function for allowance
+def allowance():
+    return 20000
+
+
+# Function to calculate total salary
+def total_salary():
+    total = basic_salary() + allowance()
+    return total
+
+
+# Function to print payslip
+def payslip():
+    print("----- PAYSLIP -----")
+    print("Basic Salary:", basic_salary())
+    print("Allowance:", allowance())
+    print("Total Salary:", total_salary())
+    print("-------------------")
+
+
+# Testing salary system
+payslip()
+
+
+
+# ==============================
+# 5. ONLINE STORE BILL SYSTEM
+# ==============================
+
+
+# Function to calculate total for one item
+def item_total(price, quantity):
+    return price * quantity
+
+
+# Function to calculate total cart amount
+def cart_total():
+    item1 = item_total(2000, 2)
+    item2 = item_total(1500, 3)
+
+    total = item1 + item2
+    return total
+
+
+# Function for delivery fee
+def delivery_fee():
+    return 1000
+
+
+# Function to print final receipt
+def final_receipt():
+    final_amount = cart_total() + delivery_fee()
+
+    print("----- FINAL RECEIPT -----")
+    print("Cart Total:", cart_total())
+    print("Delivery Fee:", delivery_fee())
+    print("Final Amount:", final_amount)
+    print("-------------------------")
+
+
+# Testing online store system
+final_receipt()

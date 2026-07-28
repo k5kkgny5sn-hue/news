@@ -1,0 +1,7 @@
+Name="moni"
+age="5"
+height="5.4"
+print("Name,age,height")
+
+Name=input("enter your name")
+print=("hello",name")
