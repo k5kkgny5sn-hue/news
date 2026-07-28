@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WIT ACADEMY — Innovate • Learn • Lead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0b6efd;
+      --muted:#069;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --glass: rgba(255, 255, 255, 0.692);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#ffffff);color:#0f172a;line-height:1.5}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* NAV */
+    header{backdrop-filter: blur(6px);position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.7);border-bottom:1px solid rgba(15,23,42,0.04)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;background:var(--primary);color:#fff;display:grid;place-items:center;border-radius:8px;font-weight:800;font-family: italic;}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:inherit;text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--primary);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{font-size:clamp(28px,4vw,42px);margin:0 0 12px}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .search{display:flex;gap:8px}
+    .search input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(15,23,42,0.08)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(12,18,26,0.04);text-align:center}
+    .stat h3{margin:6px 0}
+
+    /* COURSES */
+    section{padding:28px 0}
+    .grid{display:grid;gap:16px}
+    .course-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+    .course{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(12,18,26,0.04)}
+    .course img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+
+    /* FACULTY */
+    .faculty-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));}
+    .faculty-card{display:flex;gap:12px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:10px;object-fit:cover}
+
+    /* CTA */
+    .cta{background:linear-gradient(90deg,var(--primary),#6ea8fe);color:white;padding:28px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+
+    /* FOOTER */
+    footer{padding:28px 0;color: navy;}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      nav ul{display:none}
+      .mobile-toggle{display:block}
+    }
+    .mobile-toggle{display:none;background:none;border:0;font-size:20px}
+    .mobile-menu{display:none}
+    .mobile-menu.open{display:block;padding:12px 0}
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .chip{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(11,110,253,0.08);color:var(--primary);font-weight:700}
+    form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-bottom:10px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+      
+        <div class="logo">W</div>
+        <div>
+          <div style="font-weight:800">WIT ACADEMY</div>
+          <div style="font-size:12px;color:var(--muted)">Innovate • Learn • Lead</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+        <ul id="mainNav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#faculty">Faculty</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="btn-primary" href="#admissions">Apply</a>
+      </div>
+    </div>
+    <div class="container mobile-menu" id="mobileMenu"></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="chip">Welcome to WIT ACADEMY</p>
+        <h1>World-class tech & innovation education — designed for tomorrow's leaders</h1>
+        <p class="lead">Hands-on degrees, flexible learning, industry-coached projects. Learn software engineering, data science, cyber security and product design.</p>
+
+        <div class="search">
+          <input type="text" placeholder="Search courses or departments..." />
+          <button class="btn-primary">Search</button>
+        </div>
+
+        <div class="cards">
+          <div class="stat">
+            <div style="font-size:20px;font-weight:800">12,400+</div>
+            <div class="muted">Students enrolled</div>
+          </div>
+          <div class="stat">
+            <div style="font-size:20px;font-weight:800">120+</div>
+            <div class="muted">Industry partners</div>
+          </div>
+          <div class="stat">
+            <div style="font-size:20px;font-weight:800">95%</div>
+            <div class="muted">Employment rate (graduates)</div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div style="background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 26px rgba(12,18,26,0.06)">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" alt="students" style="width:100%;height:240px;object-fit:cover;border-radius:10px;margin-bottom:12px">
+          <h3 style="margin:0 0 8px">Open Day — 15 November</h3>
+          <p class="muted">Join our next open day to meet faculty, tour labs and discover scholarship opportunities.</p>
+          <a href="#admissions" class="btn-primary" style="display:inline-block;margin-top:12px">Book a seat</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h2>About WIT ACADEMY</h2>
+          <p class="muted">WIT ACADEMY (pronounced "wit academy") is a modern higher-education institution focused on technology, entrepreneurship and applied research. We combine rigorous academic programs with real-world projects and close industry collaboration.</p>
+
+          <ul style="margin-top:12px;color:var(--muted)">
+            <li>Undergraduate & postgraduate degrees</li>
+            <li>Short professional certificates</li>
+            <li>On-campus and hybrid learning options</li>
+          </ul>
+        </div>
+        <div style="flex:1;min-width:260px">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh" alt="campus" style="width:100%;border-radius:12px;box-shadow:0 8px 26px rgba(12,18,26,0.06)">
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <h2>Featured Programs</h2>
+      <p class="muted">Programs built with industry input. Each course includes capstone projects and internship options.</p>
+
+      <div class="grid course-grid" style="margin-top:14px">
+        <article class="course">
+          <img src="science.jpeg" alt="software">
+          <h3>Computer Science — BSc</h3>
+          <p class="muted">Algorithms, systems, web & mobile development, AI tracks.</p>
+          <div style="margin-top:8px"><strong>Duration:</strong> 4 years</div>
+        </article>
+
+        <article class="course">
+          <img src="data science.jpeg" alt="data">
+          <h3>Data Science — MSc</h3>
+          <p class="muted">Machine learning, statistics, data engineering, visualization.</p>
+          <div style="margin-top:8px"><strong>Duration:</strong> 1 - 2 years</div>
+        </article>
+
+        <article class="course">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=qrst" alt="cyber">
+          <h3>Cyber Security — Certificate</h3>
+          <p class="muted">Hands-on defensive and offensive security training for practitioners.</p>
+          <div style="margin-top:8px"><strong>Duration:</strong> 12 weeks</div>
+        </article>
+
+        <article class="course">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=uvwx" alt="product">
+          <h3>Product Design — BDes</h3>
+          <p class="muted">UI/UX, research, prototyping and human-centered design.</p>
+          <div style="margin-top:8px"><strong>Duration:</strong> 3 years</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="faculty">
+      <h2>Faculty & Mentors</h2>
+      <p class="muted">Experienced academics and industry practitioners who teach and mentor our students.</p>
+
+      <div class="grid faculty-grid" style="margin-top:14px">
+        <div class="faculty-card card" style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(12,18,26,0.04)">
+          <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=yzab" alt="professor">
+          <div>
+            <div style="font-weight:700">Dr. Aisha Bello</div>
+            <div class="muted">Head of Computer Science</div>
+          </div>
+        </div>
+
+        <div class="faculty-card card" style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(12,18,26,0.04)">
+          <img class="avatar" src="WhatsApp Image 2025-10-25 at 10.46.36 AM.jpeg" alt="mentor">
+          <div>
+            <div style="font-weight:700">Mr. Daniel Okonkwo</div>
+            <div class="muted">Senior Data Scientist (Visiting)</div>
+          </div>
+        </div>
+
+        <div class="faculty-card card" style="background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(12,18,26,0.04)">
+          <img class="avatar" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=qrst" alt="mentor2">
+          <div>
+            <div style="font-weight:700">Prof. Nneka Uzo</div>
+            <div class="muted">Director, Centre for Cybersecurity</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="admissions">
+      <div class="cta">
+        <div>
+          <h3 style="margin:0">Admissions open — Fall intake</h3>
+          <p style="margin:6px 0;color:rgba(255,255,255,0.9)">Apply now for undergraduate and postgraduate programs. Scholarships available for high-achieving applicants.</p>
+        </div>
+        <div>
+          <a href="#contact" class="btn-primary" style="background:white;color:var(--primary);padding:12px 16px;border-radius:10px;font-weight:800;text-decoration:none">Admissions </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact & Visit</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start">
+        <div>
+          <p class="muted">Have a question? Want to visit campus? Send us a message and our team will get back to you.</p>
+          <form onsubmit="handleSubmit(event)">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Email address" required />
+            <textarea id="message" rows="5" placeholder="How can we help?" required></textarea>
+            <button class="btn-primary" type="submit">Send message</button>
+            <div id="formMsg" style="margin-top:8px;color:var(--muted)"></div>
+          </form>
+        </div>
+
+        <aside style="background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(12,18,26,0.04)">
+          <h4 style="margin-top:0">Visit</h4>
+          <p class="muted">WIT ACADEMY Campus<br>42 Innovation Drive, Tech City</p>
+          <p class="muted"><strong>Email:</strong> admissions@witacademy.edu<br><strong>Phone:</strong> +234 800 000 0000</p>
+          <div style="height:160px;background:url('https://images.unsplash.com/photo-1501696461440-2d6f6c9b8f0b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd') center/cover;border-radius:8px;margin-top:8px"></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>WIT ACADEMY</strong>
+          <div class="muted">© <span id="year"></span> WIT ACADEMY. All rights reserved.</div>
+        </div>
+        <div class="muted">Terms • Privacy • Accessibility</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // small UI behaviors
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function toggleMenu(){
+      const menu = document.getElementById('mobileMenu');
+      if(menu.classList.contains('open')){menu.classList.remove('open');menu.innerHTML = '';} else {
+        menu.classList.add('open');
+        menu.innerHTML = '<nav><a href="#about" style="display:block;padding:8px 0">About</a><a href="#courses" style="display:block;padding:8px 0">Courses</a><a href="#faculty" style="display:block;padding:8px 0">Faculty</a><a href="#admissions" style="display:block;padding:8px 0">Admissions</a><a href="#contact" style="display:block;padding:8px 0">Contact</a></nav>'
+      }
+    }
+
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const formMsg = document.getElementById('formMsg');
+      if(!name || !email || !message){formMsg.textContent = 'Please fill all fields.';return}
+      // This is a demo form: replace with real endpoint integration.
+      formMsg.style.color = 'green';
+      formMsg.textContent = 'Thanks, ' + name.split(' ')[0] + '! Your message has been sent.';
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

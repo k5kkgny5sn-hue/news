@@ -1,0 +1,23 @@
+tr,td,th{
+    border: 1px solid black;
+}
+ p{
+    text-align: center;
+    color: red;
+}
+#my_first {
+    text-align: center;
+    color: blue;
+}
+.center{
+    text-align: center;
+    color: green;
+}
+*{
+    text-align: center;
+    color: orange;
+} 
+
+ {
+color: green;
+} 
