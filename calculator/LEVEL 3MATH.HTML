@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEVEL 3 Mathematics</title>
+    <link rel="shortcut icon" href="pic of calcator - Search and 2 more pages - Profile 1 - Microsoft​ Edge 11_19_2025 9_14_48 PM (2).png" type="image/x-icon">
+</head>
+<body>
+
+<style>
+    body{margin:0;background:gray;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;}
+    .container{background:lightgray;max-width:720px;width:95%;border-radius:16px;box-shadow:0 10px 35px rgba(0,0,0,0.2);overflow:hidden;}
+    .header{background: rgb(161, 64, 161);color:lightgray;padding:25px;text-align:center;font-size:1.9rem;font-weight:bold;}
+    input{width:90%;padding:16px;margin:20px auto;display:block;font-size:1.3rem;border-radius:10px;border:2px solid #ddd;}
+    button{background:#0d6efd;color:#fff;border:none;padding:16px;border-radius:10px;font-size:1.4rem;cursor:pointer;width:90%;margin:10px auto;display:block;}
+    .hidden{display:none;}
+    .exam{height:100vh;display:flex;flex-direction:column;}
+    .top{background: rgb(161, 64, 161);color:gray;padding:15px;text-align:center;font-size:1.5rem;font-weight:bold;}
+    .main{flex:1;overflow-y:auto;padding:25px;background:lightgray;}
+    .timer{font-size:2.3rem;color: rgb(161, 64, 161);text-align:center;margin-bottom:20px;font-weight:bold;}
+    .qno{font-size:1.7rem;color:#198754;margin-bottom:15px;text-align:center;font-weight:bold;}
+    .qtext{font-size:1.35rem;line-height:1.9;margin-bottom:25px;}
+    .opt{padding:20px;margin:10px 0;background:#f8f9fa;border:2px solid #ddd;border-radius:12px;cursor:pointer;font-size:1.2rem;transition:0.3s;}
+    .opt:hover{border-color: rgb(161, 64, 161);}
+    .opt.selected{background:#0d6efd;color:#fff;}
+    .bottom{background:#eee;padding:20px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap;}
+    .submit{background:#28a745;padding:15px 40px;border-radius:10px;font-weight:bold;}
+    .result{padding:30px;text-align:center;}
+    .score{font-size:5.5rem;color:#28a745;font-weight:bold;}
+    .review{max-height:60vh;overflow-y:auto;background:#f9f9f9;padding:20px;border-radius:10px;margin-top:20px;}
+    .rev-q{background:#fff;padding:18px;margin:15px 0;border-left:6px solid black;border-radius:8px;}
+    table{width:100%;border-collapse:collapse;margin-top:20px;}
+    th,td{border:3px solid gray;padding:12px;text-align:center;}
+    th{background: rgb(161, 64, 161);color:#fff;}
+</style>
+
+<div id="start" class="container">
+    <div class="header">JAMB PRACTICE QUESTION</div>
+    <h2>level 3 MATHEMATICS</h2>
+    <p style="font-size:1.5rem;margin:20px 0;"><strong>40 Questions • 50 Minutes</strong></p>
+    <input type="text" id="studentName" placeholder="Enter Your Full Name">
+    <button onclick="startExam()">START EXAM</button>
+</div>
+
+<div id="exam" class="hidden exam">
+    <div class="top">Question <span id="curr">1</span> of 40</div>
+    <div class="main">
+        <div class="timer">Time Left: <span id="timer">50:00</span></div>
+        <div class="qno" id="qnum"></div>
+        <div class="qtext" id="qtext"></div>
+        <div id="options"></div>
+    </div>
+    <div class="bottom">
+        <button onclick="prev()">Previous</button>
+        <button onclick="next()">Next</button>
+        <button class="submit" onclick="submitExam()">Submit Exam</button>
+    </div>
+</div>
+
+<div id="result" class="hidden container result">
+    <div class="header">Exam Completed!</div>
+    <h2>Well done, <span id="resName"></span>!</h2>
+    <div class="score" id="score">0/40</div>
+    <p style="font-size:1.7rem;"><strong>Percentage:</strong> <span id="perc">0%</span></p>
+    <p><strong>Time Used:</strong> <span id="timeUsed"></span></p>
+    <h3 style="color:green;margin-top:40px;">Detailed Review</h3>
+    <div class="review" id="review"></div>
+    <h3 style="color:green;margin-top:40px;">Past Attempts (Saved Forever)</h3>
+    <table id="history"><thead><tr><th>Date & Time</th><th>Name</th><th>Score</th><th>%</th><th>Time Used</th></tr></thead><tbody></tbody></table>
+    <button onclick="location.reload()" style="margin-top:30px;width:90%;padding:16px;background:#0d6efd;color:#fff;border:none;border-radius:10px;font-size:1.4rem;">Take Exam Again</button>
+</div>
+
+<script>
+const questions = [
+    {q:"Evaluate log₁₀(100 × 1000)", o:["10","20","25","50"], c:1},
+    {q:"If P = {1,2,3,4,5} and Q = {4,5,6,7,8}, which of the following is correct?", o:["P ∪ Q = {1,2,3,4,5,6,7,8}","P ∩ Q = n","P ⊂ Q","Q ⊂ P"], c:0},
+    {q:"It is observed that : 1+3=4  1+3+5=9 , 1+3+5+7=16. If 1+3+5+7+9+11+13+15 = P², find P.", o:["6","7","8","9"], c:2},
+    {q:"Evaluate 0.00024 ÷ 0.000008 leaving your answer in standard form.", o:["3 × 10¹","3 × 10²","3 × 10³","3 × 10⁴"], c:0},
+    {q:"A trader makes a loss of 15% when selling an article. Find the ratio of the selling price to cost price", o:["2:20","3:17","17:20","20:23"], c:2},
+    {q:"The side of a square is increased from 20cm to 21cm. Calculate the percentage increase in its area.", o:["2.5%","9.3%","10.0%","10.25%"], c:3},
+    {q:"Simplify (2³ × 3²)/(2² × 3³)", o:["0","1/3","3","9"], c:1},
+    {q:"If log₁₀ K = 0.3010, find K", o:["-2","-1","1","2"], c:2},
+    {q:"Two numbers 24₍ₓ₎ and 31₍ᵧ₎ are equal in value when converted to base ten. Find the equation connecting x and y.", o:["2x + 4 = 3y + 1","4x - y = 1","3y + 2x = 3","2x + 4y = 31"], c:1},
+    {q:"A car travels at xkm per hour for 1 hour and at ykm per hour for 2 hours. Find the average speed.", o:["(x + 2y)/3","(2x + y)/3","(x + y)/3","3xy/(x + 2y)"], c:0},
+    {q:"Given that log₁₀ 2 ≈ 0.3010, find log₁₀ 40.", o:["1.3010","1.6020","2.0000","2.6020"], c:1},
+    {q:"From the top of a cliff 20m high, a boat can be sighted at sea 75m from the foot of the cliff. Calculate the angle of depression of the boat from the top of the cliff.", o:["14.9°","15.0°","74.5°","75.1°"], c:0},
+    {q:"Amina had m mangoes. She ate 3 and shared the remainder equally with her brother Uche. Each had at least 10. Which of the following inequalities represents the statements above", o:["m – 3 ≥ 20","m – 3 ≥ 10","(m – 3)/2 ≥ 10","(m – 3)/2 ≤ 10"], c:2},
+    {q:"Water flows from a tap into a cylindrical container at the rate of 0.02 m³ per seconds. If the radius of the container is 3cm, calculate the level of water in the container at end of 9 seconds.", o:["2cm","5cm","8cm","15cm"], c:3},
+    {q:"The height and base of a triangle are in ratio 1:3 respectively. If the area of the triangle is 216, find the length of the base", o:["24cm","36cm","72cm","144cm"], c:2},
+    {q:"Simplify √(16/81)", o:["2","4/9","9/4","2/9"], c:1},
+    {q:"If y varies inversely as x², how does x vary with y?", o:["x varies inversely as √y","x varies inversely as y","x varies directly as y","x varies directly as y²"], c:0},
+    {q:"The interior angle of a regular polygon is twice the exterior angle. How many sides has the polygon?", o:["5","6","8","9"], c:2},
+    {q:"Given that m=3 and n=2, find the value of 3m² - 2n³", o:["-22","-14","14","22"], c:2},
+    {q:"The height of a pyramid on a square base is 15cm. If the volume is 80 cm³, find the length of a side of the base", o:["3.3cm","5.3cm","4.0cm","8.0cm"], c:1},
+    {q:"Calculate the determinant of [[2,3],[1,4]]", o:["8","6","-6","-8"], c:2},
+    {q:"The determinant of the matrix [[5,-3],[2,7]] is", o:["-67","-57","-3","3"], c:3},
+    {q:"Find the values of x for which |2x - 5| = 1", o:["2 or 3","4 or 3","4 or 6","3 or -2"], c:0},
+    {q:"If [[1,2],[3,4]] [[x],[y]] = [[5],[11]], find the value of x", o:["-3","-2","3","6"], c:2},
+    {q:"Simplify (x² - 9)/(x - 3)", o:["3","x+3","x-3","x²+3"], c:1},
+    {q:"If 2^x = 8^(x-1), then the value of x is", o:["1/2","1","3/2","2"], c:3},
+    {q:"If 4^x = 64, then the value of x is", o:["7","4","32","64"], c:1},
+    {q:"If log₁₀ n = -0.6990, find the value of n", o:["-2.63","-1.80","-0.20","0.2"], c:3},
+    {q:"Find the value of √8 correct to two places of decimal", o:["2.31","1.59","1.58","1.058"], c:2},
+    {q:"Simplify 256 × 1/4", o:["174","471","64","124"], c:2},
+    {q:"Evaluate log₂ 8 × log₈ 64", o:["8","1","3","6"], c:1},
+    {q:"Simplify √500", o:["500","10√5","25","10"], c:1},
+    {q:"Rationalise (√3 - √2)/(√3 + √2)", o:["-2","5 - 2√6","1","√3 - √2"], c:1},
+    {q:"Given that log₁₀ 2 = 0.3010, find the value of P in log₁₀ P = 0.6020", o:["2","4","8","1"], c:2},
+    {q:"Simplify (2³ × 3²)/(2² × 3)", o:["6","9","3","1"], c:2},
+    {q:"Simplify √(4r²)", o:["r","2r","4r","r²"], c:1},
+    {q:"In base ten, the number 101101 (base two) equals", o:["15","4","45","32"], c:3},
+    {q:"Solve for x if 2^(x+1) = 8^x", o:["4","3","6","8"], c:1},
+    {q:"Without using tables, solve the equation 2^x = 64", o:["4","6","8","10"], c:2},
+    // Added question #40
+    {q:"If the roots of x² - 5x + 6 = 0 are α and β, find α + β and αβ", o:["5, 6","6, 5","-5, 6","5, -6"], c:0}
+];
+
+let pos = 0, answers = new Array(40).fill(null), timer, secs = 3000, name = ""; // 50 minutes
+
+function startExam() {
+    name = document.getElementById("studentName").value.trim() || "Student";
+    if (!name) return alert("Please enter your full name!");
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("exam").classList.remove("hidden");
+    document.getElementById("resName").textContent = name;
+    questions.sort(() => Math.random() - 0.5);
+    show(pos);
+    timer = setInterval(() => {
+        secs--;
+        let m = ("0" + Math.floor(secs/60)).slice(-2);
+        let s = ("0" + secs%60).slice(-2);
+        document.getElementById("timer").textContent = m + ":" + s;
+        if (secs <= 0) submitExam();
+    }, 1000);
+}
+
+function show(i) {
+    pos = i;
+    document.getElementById("curr").textContent = i+1;
+    document.getElementById("qnum").textContent = "Question " + (i+1);
+    document.getElementById("qtext").innerHTML = questions[i].q;
+    const opts = document.getElementById("options");
+    opts.innerHTML = "";
+    questions[i].o.forEach((opt, j) => {
+        const div = document.createElement("div");
+        div.className = "opt";
+        div.innerHTML = `<strong>${String.fromCharCode(65+j)}.</strong> ${opt}`;
+        div.onclick = () => {
+            answers[pos] = j;
+            opts.querySelectorAll(".opt").forEach(x => x.classList.remove("selected"));
+            div.classList.add("selected");
+        };
+        if (answers[pos] === j) div.classList.add("selected");
+        opts.appendChild(div);
+    });
+}
+
+function prev() { if (pos > 0) show(pos-1); }
+function next() { if (pos < 39) show(pos+1); }
+
+function submitExam() {
+    clearInterval(timer);
+    let score = 0, reviewHTML = "";
+    questions.forEach((q, i) => {
+        const user = answers[i];
+        if (user === q.c) score++;
+        const uL = user !== null ? String.fromCharCode(65+user) : "—";
+        const cL = String.fromCharCode(65+q.c);
+        reviewHTML += `<div class="rev-q"><strong>Q${i+1}:</strong> ${q.q}<br><br>
+            Your answer: ${user !== null ? (user===q.c ? `<span class="correct">${uL}. ${q.o[user]}</span>` : `<span class="wrong">${uL}. ${q.o[user]}</span>`) : "<i>Not answered</i>"}<br>
+            Correct: <span class="correct">${cL}. ${q.o[q.c]}</span></div>`;
+    });
+    const perc = (score/40*100).toFixed(1);
+    const used = 3000 - secs;
+    const timeStr = Math.floor(used/60) + " min " + (used%60) + " sec";
+    const now = new Date().toLocaleString('en-NG');
+
+    let history = JSON.parse(localStorage.getItem("DorssySS3Math") || "[]");
+    history.unshift({date:now, name:name, score:score+"/40", percent:perc+"%", time:timeStr});
+    if (history.length > 50) history.pop();
+    localStorage.setItem("DorssySS3Math", JSON.stringify(history));
+
+    document.getElementById("exam").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("score").textContent = score + "/40";
+    document.getElementById("perc").textContent = perc + "%";
+    document.getElementById("timeUsed").textContent = timeStr;
+    document.getElementById("review").innerHTML = reviewHTML;
+
+    const tbody = document.querySelector("#history tbody");
+    tbody.innerHTML = "";
+    history.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${r.date}</td><td>${r.name}</td><td>${r.score}</td><td>${r.percent}</td><td>${r.time}</td>`;
+        tbody.appendChild(tr);
+    });
+}
+</script>
+</body>
+</html>
+</body>
+</html>

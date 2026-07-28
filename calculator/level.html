@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEVEL 1 Mathematics</title>
+    <link rel="shortcut icon" href="pic of calcator - Search and 2 more pages - Profile 1 - Microsoft​ Edge 11_19_2025 9_14_48 PM (2).png" type="image/x-icon">
+</head>
+<body>
+
+
+<div id="start" class="container">
+    <div class="header">JAMB PRACTICE Question LEVEL 1</div>
+    <h2>LEVEL 1 MATHEMATICS</h2>
+    <p style="font-size:1.5rem;margin:20px 0;"><strong>30 Questions • 45 Minutes</strong></p>
+    <input type="text" id="studentName" placeholder="Enter Your Full Name">
+    <button onclick="startExam()">START EXAM</button>
+</div>
+
+<div id="exam" class="hidden exam">
+    <div class="top">Question <span id="curr">1</span> of 30</div>
+    <div class="main">
+        <div class="timer">Time Left: <span id="timer">45:00</span></div>
+        <div class="qno" id="qnum"></div>
+        <div class="qtext" id="qtext"></div>
+        <div id="options"></div>
+    </div>
+    <div class="bottom">
+        <button onclick="prev()">Previous</button>
+        <button onclick="next()">Next</button>
+        <button class="submit" onclick="submitExam()">Submit Exam</button>
+    </div>
+</div>
+
+<div id="result" class="hidden container result">
+    <div class="header">Exam Completed!</div>
+    <h2>Well done, <span id="resName"></span>!</h2>
+    <div class="score" id="score">0/30</div>
+    <p style="font-size:1.7rem;"><strong>Percentage:</strong> <span id="perc">0%</span></p>
+    <p><strong>Time Used:</strong> <span id="timeUsed"></span></p>
+    <h3 style="color:green;margin-top:40px;">Detailed Review</h3>
+    <div class="review" id="review"></div>
+    <h3 style="color:green;margin-top:40px;">Past Attempts (Saved Forever)</h3>
+    <table id="history"><thead><tr><th>Date & Time</th><th>Name</th><th>Score</th><th>%</th><th>Time Used</th></tr></thead><tbody></tbody></table>
+    <button onclick="location.reload()" style="margin-top:30px;width:90%;padding:16px;background:#0d6efd;color:#fff;border:none;border-radius:10px;font-size:1.4rem;">Take Exam Again</button>
+</div>
+
+<script>
+const questions = [
+    {q:"Two numbers 24₍ₓ₎ and 31₍ᵧ₎ are equal in value when converted to base ten. Find the equation connecting x and y.", o:["2x = 3(y-1)","4x - y = 1","3y + 2x = 3","3y = 2(x+3)"], c:1},
+    {q:"If 263 + 441 = 714, what number base has been used?", o:["12","11","10","9"], c:3},
+    {q:"A trader in a country where their currency ‘MONI (M)’ is in base five bought oranges at M4₅ each. If he sold the oranges at M12₅ each, what will be his gain?", o:["M3₅","M13₅","M13₅","M23₅"], c:0},
+    {q:"Find the L.C.M of 12, 18 and 24", o:["6(a-2)","12(a-2)","24(a-2)","36(a-2)"], c:2},
+    {q:"Simplify (3/4 + 5/6) ÷ (1/2 - 1/3)", o:["9/2","3/2","2/3","3/4"], c:0},
+    {q:"The length of a 800-pages book is 18mm. Calculate the thickness of one leaf of the book giving your answer in metres and in standard form.", o:["2.25 × 10⁻⁵ m","2.25 × 10⁻⁴ m","2.25 × 10⁻³ m","2.25 × 10⁻² m"], c:0},
+    {q:"Find √23 correct to two decimal places", o:["3.14","1.43","1.53","4.42"], c:3},
+    {q:"Find the highest number that can divide 124, 186 and 155 without remainder", o:["4","5","62","31"], c:3},
+    {q:"Simplify 5/8 × 4/15 ÷ 1/6", o:["1/2","1/3","1/4","1/5"], c:0},
+    {q:"Find the reciprocal of 0.125", o:["0.125","1/0.125","8","0.8"], c:2},
+    {q:"If 225₇ is the result of subtracting 457₇ from 705₇ in base n, find n.", o:["8","9","10","11"], c:0},
+    {q:"Evaluate 21₃ + 12₃ in base three.", o:["101₃","121₃","202₃","2020₃"], c:1},
+    {q:"Given that log₁₀ 2 = 0.3010, find the value of P in log₁₀ P = 0.6020.", o:["1","2","3","4"], c:2},
+    {q:"Simplify 1101₂ + 1011₂ leaving your answer in base two", o:["11000₂","10100₂","10000₂","11100₂"], c:3},
+    {q:"Evaluate 0.00024 × 0.0005 leaving your answer in standard form.", o:["1.2 × 10⁻⁷","1.2 × 10⁻⁶","1.2 × 10⁻⁵","1.2 × 10⁻⁴"], c:0},
+    {q:"What is the place of 9 in the number 3.0492?", o:["10⁻¹","10⁻²","10⁻³","10⁻⁴"], c:2},
+    {q:"If the mean of five consecutive integers is 15, what is the largest integer?", o:["16","17","18","19"], c:2},
+    {q:"Given that x is an integer and |x| < 5, arrange the following in ascending order of magnitude: -3, |x|, -|x|, x²", o:["-|x|, -3, |x|, x²","-3, -|x|, |x|, x²","-|x|, -3, x², |x|"," -3, |x|, -|x|, x²"], c:1},
+    {q:"If 33% of a number is 1386, find 42% of the number", o:["1764","1000","2100","1089"], c:0},
+    {q:"A cinema hall contains a certain number of people. If 3/8 are children, 1/3 are men and 84 are women, find the number of men in the hall", o:["113","133","84","63"], c:1},
+    {q:"Find the average of the first four prime numbers greater than 10.", o:["20","19","17","15"], c:2},
+    {q:"Arrange in ascending order of magnitude : 0.025, 0.205, 0.0025, 0.25", o:["0.0025, 0.025, 0.205, 0.25","0.25, 0.205, 0.025, 0.0025","0.0025, 0.205, 0.025, 0.25","0.25, 0.0025, 0.025, 0.205"], c:0},
+    {q:"A trader bought 20 books at $4 each and 30 books at $5 each. What is the total cost of the books?", o:["$230","$200","$180","$150"], c:0},
+    {q:"The sum of four numbers is 144₅. What is the average expressed in base five?", o:["411₅","401₅","114₅","141₅"], c:2},
+    {q:"Simplify 1/2 + 1/3 + 1/6", o:["1","5/6","4/3","3/2"], c:1},
+    {q:"If log₁₀ y = 2 + log₁₀ x, express x in terms of y.", o:["x=1+y","x=2+y","x=100y","x=2-y"], c:2},
+    {q:"Express 0.0000816 in standard form", o:["8.16 × 10⁻⁵","8.16 × 10⁻⁴","8.16 × 10⁻³","8.16 × 10⁻⁶"], c:0},
+    {q:"If 2^n = 32, what is n?", o:["1","2","5","6"], c:2},
+    {q:"If Y ≡ X (mod 6), what is the relation?", o:["Y = X (mod 6)","Y = 6 (mod X)","X = 6 (mod Y)","X = Y (mod 6)"], c:0},
+    {q:"Evaluate : 0.004 × 0.005", o:["2 × 10⁻⁵","2 × 10⁻⁶","2 × 10⁻⁴","2 × 10⁻³"], c:0}
+];
+
+let pos = 0, answers = new Array(30).fill(null), timer, secs = 2700, name = "";
+
+function startExam() {
+    name = document.getElementById("studentName").value.trim() || "Student";
+    if (!name) return alert("Please enter your full name!");
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("exam").classList.remove("hidden");
+    document.getElementById("resName").textContent = name;
+    questions.sort(() => Math.random() - 0.5);
+    show(pos);
+    timer = setInterval(() => {
+        secs--;
+        let m = ("0" + Math.floor(secs/60)).slice(-2);
+        let s = ("0" + secs%60).slice(-2);
+        document.getElementById("timer").textContent = m + ":" + s;
+        if (secs <= 0) submitExam();
+    }, 1000);
+}
+
+function show(i) {
+    pos = i;
+    document.getElementById("curr").textContent = i+1;
+    document.getElementById("qnum").textContent = "Question " + (i+1);
+    document.getElementById("qtext").innerHTML = questions[i].q;
+    const opts = document.getElementById("options");
+    opts.innerHTML = "";
+    questions[i].o.forEach((opt, j) => {
+        const div = document.createElement("div");
+        div.className = "opt";
+        div.innerHTML = `<strong>${String.fromCharCode(65+j)}.</strong> ${opt}`;
+        div.onclick = () => {
+            answers[pos] = j;
+            opts.querySelectorAll(".opt").forEach(x => x.classList.remove("selected"));
+            div.classList.add("selected");
+        };
+        if (answers[pos] === j) div.classList.add("selected");
+        opts.appendChild(div);
+    });
+}
+
+function prev() { if (pos > 0) show(pos-1); }
+function next() { if (pos < 29) show(pos+1); }
+
+function submitExam() {
+    clearInterval(timer);
+    let score = 0, reviewHTML = "";
+    questions.forEach((q, i) => {
+        const user = answers[i];
+        if (user === q.c) score++;
+        const uL = user !== null ? String.fromCharCode(65+user) : "—";
+        const cL = String.fromCharCode(65+q.c);
+        reviewHTML += `<div class="rev-q"><strong>Q${i+1}:</strong> ${q.q}<br><br>
+            Your answer: ${user !== null ? (user===q.c ? `<span class="correct">${uL}. ${q.o[user]}</span>` : `<span class="wrong">${uL}. ${q.o[user]}</span>`) : "<i>Not answered</i>"}<br>
+            Correct: <span class="correct">${cL}. ${q.o[q.c]}</span></div>`;
+    });
+    const perc = (score/30*100).toFixed(1);
+    const used = 2700 - secs;
+    const timeStr = Math.floor(used/60) + " min " + (used%60) + " sec";
+    const now = new Date().toLocaleString('en-NG');
+
+    let history = JSON.parse(localStorage.getItem("DorssySS1Math") || "[]");
+    history.unshift({date:now, name:name, score:score+"/30", percent:perc+"%", time:timeStr});
+    if (history.length > 50) history.pop();
+    localStorage.setItem("DorssySS1Math", JSON.stringify(history));
+
+    document.getElementById("exam").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("score").textContent = score + "/30";
+    document.getElementById("perc").textContent = perc + "%";
+    document.getElementById("timeUsed").textContent = timeStr;
+    document.getElementById("review").innerHTML = reviewHTML;
+
+    const tbody = document.querySelector("#history tbody");
+    tbody.innerHTML = "";
+    history.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${r.date}</td><td>${r.name}</td><td>${r.score}</td><td>${r.percent}</td><td>${r.time}</td>`;
+        tbody.appendChild(tr);
+    });
+}
+</script>
+<style>
+    body{margin:0;background: darkgray;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;height:100vh;}
+    .container{background:lightgray;max-width:720px;width:95%;border-radius:16px;box-shadow:0 10px 35px rgba(0,0,0,0.2);overflow:hidden;}
+    .header{background: rgb(161, 64, 161);color:gray;padding:25px;text-align:center;font-size:1.9rem;font-weight:bold;}
+    input{width:90%;padding:16px;margin:20px auto;display:block;font-size:1.3rem;border-radius:10px;border:2px solid #ddd;}
+    button{background:#0d6efd;color:#fff;border:none;padding:16px;border-radius:10px;font-size:1.4rem;cursor:pointer;width:90%;margin:10px auto;display:block;}
+    .hidden{display:none;}
+    .exam{height:100vh;display:flex;flex-direction:column;}
+    .top{background:rgb(161, 64, 161);color:gray;padding:15px;text-align:center;font-size:1.5rem;font-weight:bold;}
+    .main{flex:1;overflow-y:auto;padding:25px;background:#fff;}
+    .timer{font-size:2.3rem;color:rgb(161, 64, 161);text-align:center;margin-bottom:20px;font-weight:bold;}
+    .qno{font-size:1.7rem;color:#198754;margin-bottom:15px;text-align:center;font-weight:bold;}
+    .qtext{font-size:1.35rem;line-height:1.9;margin-bottom:25px;}
+    .opt{padding:20px;margin:10px 0;background:#f8f9fa;border:2px solid #ddd;border-radius:12px;cursor:pointer;font-size:1.2rem;transition:0.3s;}
+    .opt:hover{border-color:rgb(161, 64, 161);}
+    .opt.selected{background:rgb(161, 64, 161);color:#fff;}
+    .bottom{background:#eee;padding:20px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap;}
+    .submit{background:#28a745;padding:15px 40px;border-radius:10px;font-weight:bold;}
+    .result{padding:30px;text-align:center;}
+    .score{font-size:5.5rem;color:#28a745;font-weight:bold;}
+    .review{max-height:60vh;overflow-y:auto;background:#f9f9f9;padding:20px;border-radius:10px;margin-top:20px;}
+    .rev-q{background: gray;padding:18px;margin:15px 0;border-left:6px solid black;border-radius:8px;}
+    table{width:100%;border-collapse:collapse;margin-top:20px;}
+    th,td{border:3px solid gray;padding:12px;text-align:center;}
+    th{background:rgb(161, 64, 161);color:#fff;}
+    .correct{color:#28a745;font-weight:bold;}
+    .wrong{color:#dc3545;font-weight:bold;}
+</style>
+</body>
+</html>

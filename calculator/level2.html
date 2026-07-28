@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEVEL 2 MATH</title>
+    <link rel="shortcut icon" href="pic of calcator - Search and 2 more pages - Profile 1 - Microsoft​ Edge 11_19_2025 9_14_48 PM (2).png" type="image/x-icon">
+</head>
+
+    <title>LEVEL 2 Mathematics</title>
+<style>
+    body{margin:0;background:gray;font-family:Arial,sans-serif;}
+    .card{background: gray;margin:20px auto;max-width:720px;border-radius:15px;box-shadow:0 10px 35px rgba(0,0,0,0.2);overflow:hidden;}
+    .header{background: rgb(161, 64, 161);color:lightgray;padding:25px;text-align:center;font-size:1.9rem;font-weight:bold;}
+    .body{padding:35px;text-align:center;}
+    input{width:90%;padding:16px;font-size:1.3rem;border:2px solid black;border-radius:10px;}
+    button{background: rgb(161, 64, 161);color:#fff;border:none;padding:16px 50px;margin-top:25px;border-radius:10px;font-size:1.4rem;cursor:pointer;}
+    .hidden{display:none;}
+    .exam{height:100vh;display:flex;flex-direction:column;}
+    .top{background: rgb(161, 64, 161);color:lightgray;padding:15px;text-align:center;font-size:1.5rem;font-weight:bold;}
+    .main{flex:1;overflow-y:auto;padding:25px;background:gray;}
+    .timer{font-size:2.2rem;color: rgb(161, 64, 161);text-align:center;margin:20px 0;font-weight:bold;}
+    .qno{font-size:1.6rem;color:#198754;margin:20px 0;font-weight:bold;}
+    .qtext{font-size:1.25rem;line-height:1.8;margin-bottom:25px;}
+    .opt{padding:20px;margin:10px 0;background:#f8f9fa;border:2px solid #ddd;border-radius:12px;cursor:pointer;font-size:1.2rem;transition:0.3s;}
+    .opt:hover{border-color: rgb(161, 64, 161);}
+    .opt.selected{background:#0d6efd;color:#fff;border-color:#0d6efd;}
+    .bottom{background:gray;padding:20px;display:flex;justify-content:space-around;flex-wrap:wrap;}
+    .submit{background:#28a745;padding:14px 40px;border-radius:10px;font-weight:bold;font-size:1.3rem;}
+    .review{max-height:65vh;overflow-y:auto;background:#f9f9f9;padding:20px;border-radius:10px;margin-top:20px;}
+    .rev-q{background:#fff;padding:18px;margin:15px 0;border-left:6px solid blue;border-radius:8px;}
+    .correct{color:#28a745;font-weight:bold;}
+    .wrong{color:#dc3545;font-weight:bold;}
+    table{width:100%;border-collapse:collapse;margin-top:20px;}
+    th,td{border:2px solid gray;padding:12px;text-align:center;}
+    th{background: rgb(161, 64, 161);color:#fff;}
+</style>
+
+<div id="start" class="card">
+    <div class="header">JAMB PRATICE Question</div>
+    <div class="body">
+        <h2>LEVEL 2 MATHEMATICS</h2>
+        <p style="font-size:1.4rem;margin:30px 0;"><strong>Objective Test • 40 Questions • 60 Minutes</strong></p>
+        <input type="text" id="studentName" placeholder="Enter Your Full Name">
+        <button onclick="startExam()">START EXAM</button>
+    </div>
+</div>
+
+<div id="exam" class="hidden exam">
+    <div class="top">Question <span id="curr">1</span> of 40</div>
+    <div class="main">
+        <div class="timer">Time Left: <span id="timer">60:00</span></div>
+        <div class="qno" id="qno"></div>
+        <div class="qtext" id="qtext"></div>
+        <div id="options"></div>
+    </div>
+    <div class="bottom">
+        <button onclick="prev()">Previous</button>
+        <button onclick="next()">Next</button>
+        <button class="submit" onclick="submitExam()">Submit Exam</button>
+    </div>
+</div>
+
+<div id="result" class="hidden card">
+    <div class="header">Exam Completed!</div>
+    <div class="body">
+        <h2>Congratulations, <span id="resName"></span>!</h2>
+        <div style="font-size:5rem;color:#28a745;font-weight:bold;" id="score">0/40</div>
+        <p style="font-size:1.6rem;"><strong>Percentage:</strong> <span id="perc">0%</span></p>
+        <p><strong>Time Used:</strong> <span id="timeUsed"></span></p>
+        <h3 style="color:green;margin-top:40px;">Detailed Review</h3>
+        <div class="review" id="review"></div>
+        <h3 style="color:green;margin-top:50px;">Your Past Attempts (Saved Forever)</h3>
+        <table id="history"><thead><tr><th>Date & Time</th><th>Name</th><th>Score</th><th>%</th><th>Time Used</th></tr></thead><tbody></tbody></table>
+        <button onclick="location.reload()" style="margin-top:40px;width:100%;padding:18px;background:#0d6efd;color:#fff;border:none;border-radius:10px;font-size:1.4rem;">Take Exam Again</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+    {q:"What is the number whose logarithm to base 10 is 2.3482?",o:["222.9","0.2228","2.235","22.37"],c:0},
+    {q:"Find, correct to three significant figures, the value of √(418000)",o:["205","647","2050","6470"],c:1},
+    {q:"What is the difference between 0.007685 correct to three significant figures and 0.007685 correct to four places of decimal?",o:["0.000015","0.000005","0.0000005","0.00005"],c:1},
+    {q:"The diameter of a metal rod is measured as 23.40 cm to four significant figures. What is the maximum error in the measurement?",o:["0.05 cm","0.5 cm","0.045 cm","0.004 cm"],c:0},
+    {q:"The side of a rhombus is 10 cm long, correct to the nearest whole number. Between what limits should the perimeter P lie?",o:["39 cm < P < 41 cm","38 cm < P < 42 cm","38.5 cm < P < 41.5 cm","39.5 cm < P < 40.5 cm"],c:0},
+    {q:"A firm employs 130 men, and the average weekly wage per man is ₦34, correct to the nearest naira. What are the greatest and least possible weekly wage bills?",o:["₦4355, ₦4485","₦4420, ₦4485","₦4355, ₦4420","₦4300, ₦4500"],c:0},
+    {q:"The base of a triangle is given as 8 cm and the area is 30 cm², each correct to 1 s.f. Between what limits, correct to 2 s.f., does the height lie?",o:["7.0 cm < h < 9.0 cm","7.5 cm < h < 8.5 cm","5.88 cm < h < 9.33 cm","5.9 cm < h < 9.3 cm"],c:3},
+    {q:"The exact radius of a circle is 2 cm. A measurement error showed the radius to be 2.01 cm. Find the percentage error in the area of the circle.",o:["1.00%","0.50%","1.0025%","2.00%"],c:2},
+    {q:"A micrometer is defined as one millionth of a millimetre. A length of 1200 micrometers may be represented as",o:["0.0012 m","0.00012 m","0.0012 mm","1.2 × 10⁻³ m"],c:0},
+    {q:"Which of the following fractions is less than one third?",o:["2/5","3/8","4/11","5/16"],c:3},
+    {q:"Find the first term of the sequence x+1, 3x-18, 2x-1, ... if this sequence is an arithmetic progression",o:["13","12","19","5"],c:1},
+    {q:"In a family, the ages of children arranged from youngest to oldest are 2, 6, y, 14 and z. If the sequence is in A.P., what is the ratio z:y?",o:["9:4","4:9","9:5","5:9"],c:0},
+    {q:"If the 6th term of an A.P. is 11 and the first term is 1, find the common difference",o:["5/3","10/6","2","5/2"],c:0},
+    {q:"The 4th term of an A.P is 13 while the 10th term is 31. Find the 21st term.",o:["85","64","175","45"],c:0},
+    {q:"Find the sum of the first 20 terms of an A.P. whose first term is 7 and last term is 117.",o:["2480","1240","620","124"],c:0},
+    {q:"An A.P. has first term 11 and fourth term 32. The sum of the first nine terms is",o:["351","531","135","315"],c:0},
+    {q:"Find the 20th term of an A.P. whose first term is 7 and last term is 117.",o:["2480","1240","620","117"],c:1},
+    {q:"The first term of a G.P. is twice its common ratio. Find the sum of the first two terms if its sum to infinity is 8.",o:["8/3","16/3","4","2"],c:1},
+    {q:"The nth term of a sequence is given by 3ⁿ. Find the sum of the first three terms.",o:["13/3","39","117","40"],c:1},
+    {q:"The sum of the positive odd integers less than 50 is",o:["725","625","600","550"],c:1},
+    {q:"Simplify: √(75) / √(27)",o:["√(25/9)","5/3","√3","5"],c:1},
+    {q:"Convert 0.04945 to two significant figures",o:["0.049","0.050","0.040","0.49"],c:0},
+    {q:"Simplify: (1/8)^(-2/3)",o:["1/4","4","1/16","16"],c:1},
+    {q:"The length of a notebook 15 cm was measured as 16.8 cm. Calculate the percentage error to 2 s.f.",o:["12%","11%","10.71%","0.12%"],c:0},
+    {q:"Simplify without using tables: log₁₀(0.0025)",o:["-2.60206","-2.6","-1.60206","-1.6"],c:0},
+    {q:"Find the quadratic equation whose roots are ½ and 3",o:["2x² - 7x + 6 = 0","x² - 7x + 6 = 0","x² - 3x + 2 = 0","2x² - 7x - 6 = 0"],c:0},
+    {q:"Solve the simultaneous equations: 2x + 5y = 11 and 7x + 4y = 2",o:["x = -2, y = 3","x = 2, y = -3","x = -8, y = 1","x = -0.2, y = 2.4"],c:0},
+    {q:"Chike is 15 years older than Ifeanyi. Y years ago, Chike’s age was twice that of Ifeanyi. If Ifeanyi’s present age is x and x > y, what is x - y?",o:["15 years","20 years","30 years","45 years"],c:0},
+    {q:"Five years ago, a father was 3 times as old as his son. Now their combined ages amount to 110 years. The present age of the father is",o:["75 years","60 years","98 years","81 years"],c:0},
+    {q:"If x/y = 3/4 and y/z = 5/6, find x/z",o:["15/24","9/20","15/20","5/8"],c:0},
+    {q:"If the solutions of 2x + 3y = p and 3x - y = q are x = -1, y = 2, find p and q",o:["p = 4, q = -5","p = -4, q = -5","p = 5, q = 4","p = -5, q = -4"],c:0},
+    {q:"If x + y = -2 and y - x = 10, find the value of x² + y²",o:["104","52","68","28"],c:0},
+    {q:"If 2a + b = 7 and 3a - 2b = 3, by how much is 7a greater than 10?",o:["17","10","7","3"],c:0},
+    {q:"On a square paper of side 2.524375 cm is inscribed a square diagram of side 0.524375 cm. Find the area of the paper not covered by the diagram correct to 3 s.f.",o:["6.10 cm²","6.00 cm²","6.37 cm²","5.90 cm²"],c:1},
+    {q:"A firm employs 130 men, average weekly wage per man is ₦34 correct to nearest naira. Greatest and least possible weekly wage bills?",o:["₦4355, ₦4485","₦4420, ₦4485","₦4300, ₦4500","₦4350, ₦4490"],c:0},
+    {q:"Base of triangle = 8 cm, area = 30 cm² (each to 1 s.f.). Height limits to 2 s.f.?",o:["7.0 - 9.0 cm","7.5 - 8.5 cm","5.9 - 9.3 cm","6.0 - 9.0 cm"],c:2},
+    {q:"Evaluate 778 ÷ 9.95 to 3 significant figures",o:["77.8","778","78.2","78.1"],c:0},
+    {q:"One root of x² - 8x + k = 0 is 5. The other root is",o:["3","13","2","4"],c:0},
+    {q:"Solve for t: 3(2t - 1) = 5(t + 2)",o:["-8","8","-13","13"],c:0},
+    {q:"The graphs y = px² + q and y = qx² + p intersect at x = 2. Find p in terms of q.",o:["p = q/3","p = 3q","p = q","p = -q"],c:0}
+];
+
+let pos = 0, answers = new Array(40).fill(null), timer, secs = 3600, name = ""; // ← 60 minutes
+
+function startExam() {
+    name = document.getElementById("studentName").value.trim();
+    if (!name) return alert("Please enter your full name!");
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("exam").classList.remove("hidden");
+    document.getElementById("resName").textContent = name;
+    questions.sort(() => Math.random() - 0.5);
+    show(pos);
+    timer = setInterval(() => {
+        secs--;
+        let m = ("0"+Math.floor(secs/60)).slice(-2);
+        let s = ("0"+secs%60).slice(-2);
+        document.getElementById("timer").textContent = m+":"+s;
+        if (secs <= 0) submitExam();
+    }, 1000);
+}
+
+function show(i) {
+    pos = i;
+    document.getElementById("curr").textContent = i+1;
+    document.getElementById("qno").textContent = "Question "+(i+1);
+    document.getElementById("qtext").innerHTML = questions[i].q;
+    const opts = document.getElementById("options");
+    opts.innerHTML = "";
+    questions[i].o.forEach((opt,j) => {
+        let div = document.createElement("div");
+        div.className = "opt";
+        div.innerHTML = "<strong>"+String.fromCharCode(65+j)+".</strong> "+opt;
+        div.onclick = () => {
+            answers[pos] = j;
+            opts.querySelectorAll(".opt").forEach(x=>x.classList.remove("selected"));
+            div.classList.add("selected");
+        };
+        if (answers[pos] === j) div.classList.add("selected");
+        opts.appendChild(div);
+    });
+}
+
+function prev() { if (pos > 0) show(pos-1); }
+function next() { if (pos < 39) show(pos+1); }
+
+function submitExam() {
+    clearInterval(timer);
+    let score = 0, reviewHTML = "";
+    questions.forEach((q,i) => {
+        const user = answers[i];
+        if (user === q.c) score++;
+        const uL = user !== null ? String.fromCharCode(65+user) : "—";
+        const cL = String.fromCharCode(65+q.c);
+        reviewHTML += `<div class="rev-q">
+            <strong>Q${i+1}:</strong> ${q.q}<br><br>
+            Your answer: ${user !== null ? (user===q.c ? `<span class="correct">${uL}. ${q.o[user]}</span>` : `<span class="wrong">${uL}. ${q.o[user]}</span>`) : "<i>Not answered</i>"}<br>
+            Correct: <span class="correct">${cL}. ${q.o[q.c]}</span>
+        </div>`;
+    });
+
+    const perc = (score/40*100).toFixed(1);
+    const used = 3600 - secs;
+    const timeStr = Math.floor(used/60) + " min " + (used%60) + " sec";
+    const now = new Date().toLocaleString('en-NG');
+
+    let history = JSON.parse(localStorage.getItem("DorssySS2Math") || "[]");
+    history.unshift({date:now, name:name, score:score+"/40", percent:perc+"%", time:timeStr});
+    if (history.length > 50) history.pop();
+    localStorage.setItem("DorssySS2Math", JSON.stringify(history));
+
+    document.getElementById("exam").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+    document.getElementById("score").textContent = score + "/40";
+    document.getElementById("perc").textContent = perc + "%";
+    document.getElementById("timeUsed").textContent = timeStr;
+    document.getElementById("review").innerHTML = reviewHTML;
+
+    const tbody = document.querySelector("#history tbody");
+    tbody.innerHTML = "";
+    history.forEach(r => {
+        let tr = document.createElement("tr");
+        tr.innerHTML = `<td>${r.date}</td><td>${r.name}</td><td>${r.score}</td><td>${r.percent}</td><td>${r.time}</td>`;
+        tbody.appendChild(tr);
+    });
+}
+</script>
+</body>
+</html>
+</body>
+</html>
